@@ -1,0 +1,712 @@
+/* ==========================================================================
+   HANDCRAFTED ROMANTIC SCRAPBOOK STYLESHEET
+   Matching the 7-page Mochi scrapbook aesthetic, 100% English & responsive.
+   ========================================================================== */
+:root {
+  --pink-baby: #ffd6e2;
+  --pink-pastel: #f4b6c8;
+  --pink-deep: #e26d90;
+  --rose: #c9456b;
+  --peach: #fff0e6;
+  --cream: #fff9f5;
+  --white: #ffffff;
+  --ink: #5a3442;
+  --ink-soft: #8d6473;
+  --shadow-card: 0 10px 30px rgba(180, 80, 110, 0.10);
+  --shadow-sticker: 0 6px 16px rgba(140, 60, 85, 0.12);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --script: 'Dancing Script', 'Segoe Script', cursive;
+  --body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--body);
+  color: var(--ink);
+  background-color: var(--cream);
+  animation: fadeIn 0.5s ease both;
+}
+
+body.leaving {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { to { opacity: 0; } }
+
+/* Page-specific soft pastel backgrounds (clean, airy, no busy patterns) */
+body.p1 { background-color: #fff6f8; }
+body.p2 { background-color: #ffedf3; }
+body.p3 { background-color: #fff5ee; }
+body.p4 { background-color: #fff0f5; }
+body.p5 { background-color: #fff9f2; }
+body.p6 { background-color: #ffecf2; }
+body.p7 { background-color: #ffe2ec; }
+
+/* Top 7-dot progress pill */
+.progress-dots {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  padding: 7px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(180, 80, 110, 0.12);
+}
+
+.progress-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #f4c6d4;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.progress-dots span.active {
+  width: 10px;
+  height: 10px;
+  background-color: var(--pink-deep);
+}
+
+/* Main centered stage */
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 18px 40px;
+  gap: 14px;
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+  margin: 0;
+}
+
+.title-serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: clamp(2.2rem, 6.5vw, 3.8rem);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.title-serif .accent-script {
+  font-family: var(--script);
+  font-style: normal;
+  color: var(--pink-deep);
+  font-size: 1.08em;
+}
+
+.sub-note {
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* Background decorative layer */
+.deco {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sticker-cat {
+  position: absolute;
+  width: clamp(105px, 14vw, 210px);
+  height: auto;
+  border-radius: 12px;
+  animation: bob 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes bob {
+  from { transform: translateY(0) rotate(var(--rot, -4deg)); }
+  to   { transform: translateY(-8px) rotate(calc(var(--rot, -4deg) + 4deg)); }
+}
+
+/* Buttons */
+.btn-love {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--pink-deep);
+  color: var(--white);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.72rem 1.7rem;
+  font: 700 0.98rem var(--body);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(226, 109, 144, 0.28);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-love:hover,
+.btn-love:focus-visible {
+  background-color: var(--rose);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.btn-love.soft {
+  background-color: var(--white);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(140, 60, 85, 0.10);
+}
+
+.btn-love.soft:hover {
+  background-color: var(--peach);
+  color: var(--rose);
+}
+
+.btn-love.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* White rounded scrapbook card (Page 2, Page 5 letter) */
+.card-soft {
+  background-color: var(--white);
+  border-radius: 22px;
+  padding: 2rem 2.2rem;
+  box-shadow: var(--shadow-card);
+  max-width: 600px;
+  width: 100%;
+}
+
+.shayari {
+  font-family: var(--serif);
+  font-size: clamp(1.18rem, 3.3vw, 1.48rem);
+  line-height: 1.85;
+  white-space: pre-line;
+  margin: 0;
+  color: var(--ink);
+}
+
+.shayari-divider {
+  width: 48px;
+  height: 1.5px;
+  background-color: var(--pink-pastel);
+  margin: 14px auto 0;
+}
+
+/* Floating & burst hearts */
+.heart {
+  position: fixed;
+  bottom: -36px;
+  pointer-events: none;
+  z-index: 50;
+  animation: rise linear forwards;
+}
+
+@keyframes rise {
+  to { transform: translateY(-115vh) rotate(22deg); opacity: 0; }
+}
+
+.pop {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  animation: pop 0.95s ease-out forwards;
+}
+
+@keyframes pop {
+  to { transform: translate(var(--dx), var(--dy)) scale(1.35); opacity: 0; }
+}
+
+/* ==========================================================================
+   PAGE 1 — ENTRY
+   ========================================================================== */
+.p1-hero-inline {
+  width: clamp(96px, 18vw, 140px);
+  height: auto;
+  border-radius: 14px;
+  vertical-align: middle;
+}
+
+#no.run {
+  position: fixed;
+  z-index: 60;
+  transition: left 0.22s ease-out, top 0.22s ease-out;
+}
+
+#yes {
+  transform: scale(var(--s, 1));
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+  z-index: 5;
+}
+
+.celebrate {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background-color: rgba(255, 249, 246, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.celebrate img {
+  width: clamp(160px, 40vw, 220px);
+  border-radius: 18px;
+  background: var(--white);
+  padding: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+/* ==========================================================================
+   PAGE 2 & 7 — CONTINUOUS LEFT-TO-RIGHT BUTTERFLIES
+   ========================================================================== */
+.bf {
+  position: absolute;
+  left: -90px;
+  font-size: clamp(22px, 4vw, 34px);
+  animation: flyRight linear infinite;
+  will-change: transform;
+}
+
+.bf span {
+  display: block;
+  animation: bobVertical ease-in-out infinite alternate;
+}
+
+.bf i {
+  display: block;
+  font-style: normal;
+  animation: wingFlap 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes flyRight {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 180px)); }
+}
+
+@keyframes bobVertical {
+  from { transform: translateY(-18px); }
+  to   { transform: translateY(30px); }
+}
+
+@keyframes wingFlap {
+  from { transform: scaleX(1) rotate(-4deg); }
+  to   { transform: scaleX(0.45) rotate(4deg); }
+}
+
+/* ==========================================================================
+   PAGE 3 — TWO-COLUMN PHOTO PUZZLE
+   ========================================================================== */
+.puzzle-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  flex-wrap: wrap;
+  max-width: 920px;
+  width: 100%;
+}
+
+.puzzle-info {
+  flex: 1 1 280px;
+  max-width: 360px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.puzzle-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.puzzle-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid var(--white);
+  box-shadow: var(--shadow-sticker);
+}
+
+.stat-pill {
+  background: var(--white);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgba(140, 60, 85, 0.08);
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  gap: 4px;
+  width: min(86vw, 370px);
+  aspect-ratio: 1;
+  background-color: var(--white);
+  padding: 8px;
+  border-radius: 18px;
+  touch-action: none;
+  box-shadow: var(--shadow-card);
+}
+
+.piece {
+  position: relative;
+  background-size: calc(var(--n) * 100%) calc(var(--n) * 100%);
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.12s ease;
+}
+
+.piece-num {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.piece.sel {
+  outline: 3.5px solid var(--pink-deep);
+  outline-offset: -3.5px;
+}
+
+.piece.drag {
+  z-index: 10;
+  cursor: grabbing;
+  box-shadow: 0 10px 22px rgba(90, 52, 66, 0.25);
+  transition: none;
+}
+
+#board.solved {
+  animation: tada 0.75s ease;
+}
+
+@keyframes tada {
+  30% { transform: scale(1.04) rotate(-1.5deg); }
+  60% { transform: scale(1.04) rotate(1.5deg); }
+}
+
+/* ==========================================================================
+   PAGE 4 — FLOWER RING FRAME
+   ========================================================================== */
+.flower-ring {
+  width: clamp(220px, 54vw, 300px);
+  height: clamp(220px, 54vw, 300px);
+  border-radius: 50%;
+  background: var(--white);
+  border: 10px solid rgba(255, 214, 226, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.flower-ring img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   PAGE 5 — ENVELOPE WITH HEART SEAL
+   ========================================================================== */
+.env {
+  position: relative;
+  width: min(82vw, 310px);
+  height: 200px;
+  margin: 14px auto 4px;
+  background-color: #f6cad8;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+}
+
+.env .paper {
+  position: absolute;
+  inset: 12px;
+  background-color: var(--white);
+  border-radius: 6px;
+  z-index: 1;
+  transition: transform 0.85s ease 0.4s;
+}
+
+.env .front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #f9d5e0 50%, #f5c2d1 50%);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  z-index: 2;
+  border-radius: 12px;
+}
+
+.env .flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 60%;
+  background-color: #f3b5c8;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.5s ease;
+  z-index: 3;
+}
+
+.env .seal {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--pink-deep);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  z-index: 4;
+  border: 2px solid var(--white);
+  transition: opacity 0.25s ease;
+}
+
+.env.open .seal { opacity: 0; }
+.env.open .flap { transform: rotateX(180deg); z-index: 0; }
+.env.open .paper { transform: translateY(-62%); }
+.env:not(.open) { animation: bob 2.4s ease-in-out infinite alternate; }
+
+#letterCard {
+  text-align: left;
+  animation: fadeIn 0.55s ease;
+}
+
+#letterCard p {
+  white-space: pre-line;
+  font-size: clamp(0.98rem, 3vw, 1.08rem);
+  line-height: 1.85;
+  margin: 0;
+}
+
+/* ==========================================================================
+   PAGE 6 — KISS SPEECH BUBBLE
+   ========================================================================== */
+.kiss-cat {
+  width: clamp(200px, 50vw, 280px);
+  background: var(--white);
+  padding: 12px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.speech-card {
+  position: relative;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 1.2rem 1.8rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: var(--shadow-card);
+}
+
+.speech-card::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid var(--white);
+}
+
+.speech-card p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 4vw, 1.65rem);
+  margin: 0;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   PAGE 7 — POLAROID TRIO & MUSIC PLAYER
+   ========================================================================== */
+.polaroids {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.polaroid {
+  background: var(--white);
+  padding: 10px 10px 18px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  width: clamp(128px, 30vw, 190px);
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.polaroid:nth-child(1) { transform: rotate(-4deg); }
+.polaroid:nth-child(2) { transform: rotate(1deg); }
+.polaroid:nth-child(3) { transform: rotate(4deg); }
+
+.final-headline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--pink-deep);
+  font-size: clamp(2.1rem, 7vw, 3.6rem);
+  letter-spacing: 0.03em;
+  margin: 0;
+  animation: beat 1.6s ease-in-out infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.04); }
+}
+
+.player-card {
+  max-width: 440px;
+  width: 100%;
+  background-color: var(--white);
+  border-radius: 20px;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.song-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.song-title {
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--rose);
+}
+
+.song-artist {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-audio {
+  border: 0;
+  background-color: var(--pink-deep);
+  color: var(--white);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: 700 0.86rem var(--body);
+  cursor: pointer;
+}
+
+.btn-audio:hover { background-color: var(--rose); }
+
+.btn-audio.secondary {
+  background-color: var(--peach);
+  color: var(--rose);
+}
+
+#seek {
+  flex: 1 1 120px;
+  accent-color: var(--pink-deep);
+  cursor: pointer;
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 768px) {
+  .puzzle-info {
+    text-align: center;
+    align-items: center;
+  }
+  .sticker-cat {
+    width: 92px;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .bf { display: none; }
+}
