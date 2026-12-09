@@ -13,6 +13,11 @@ function go(url) {
   setTimeout(() => { location.href = url; }, 320);
 }
 
+/* Clear fade-out class when returning via browser Back/Forward cache (bfcache) */
+window.addEventListener('pageshow', () => {
+  document.body.classList.remove('leaving');
+});
+
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-go]');
   if (a && !a.classList.contains('disabled')) {
@@ -75,93 +80,52 @@ function ambientHearts(ms) {
 
 const deco = $('#deco');
 
-/* Place Mochi cats responsively: top/bottom bands on phones, surrounding flanks on desktop */
+/* Fixed deterministic Mochi cat slots (same layout on every refresh, 8 cats on both phone & desktop) */
 function placeManyCats() {
   deco.innerHTML = '';
   const w = innerWidth;
   const h = innerHeight;
   const isMobile = w < 768;
-  const placed = [];
 
-  if (isMobile) {
-    const size = Math.round(Math.min(104, Math.max(74, w * 0.22)));
-    const slots = [
-      { x: w * 0.05, y: 54 },
-      { x: (w - size) * 0.5, y: 46 },
-      { x: w * 0.95 - size, y: 58 },
-      { x: w * 0.06, y: h - size - 14 },
-      { x: (w - size) * 0.5, y: h - size - 10 },
-      { x: w * 0.94 - size, y: h - size - 16 }
-    ];
-    slots.forEach((slot, i) => {
-      const x = Math.max(6, Math.min(w - size - 6, slot.x + rand(-6, 6)));
-      const y = Math.max(42, Math.min(h - size - 8, slot.y + rand(-6, 6)));
-      const img = new Image();
-      img.alt = '';
-      img.className = 'sticker-cat';
-      img.src = gif(CFG.cats[(i + Number(P) * 3) % CFG.cats.length]);
-      img.style.width = size + 'px';
-      img.style.left = x + 'px';
-      img.style.top = y + 'px';
-      img.style.setProperty('--rot', rand(-7, 7).toFixed(1) + 'deg');
-      img.style.animationDelay = (i * 0.25) + 's';
-      deco.appendChild(img);
-    });
-    return;
-  }
+  const slots = isMobile
+    ? (() => {
+        const s = Math.round(Math.min(88, Math.max(66, w * 0.19)));
+        return [
+          { x: w * 0.04, y: 46, s, rot: -6 },
+          { x: (w - s) * 0.5, y: 42, s, rot: 4 },
+          { x: w * 0.96 - s, y: 46, s, rot: 6 },
+          { x: w * 0.02, y: h * 0.22, s: Math.round(s * 0.92), rot: -5 },
+          { x: w * 0.98 - Math.round(s * 0.92), y: h * 0.22, s: Math.round(s * 0.92), rot: 5 },
+          { x: w * 0.04, y: h - s - 12, s, rot: 5 },
+          { x: (w - s) * 0.5, y: h - s - 10, s, rot: -4 },
+          { x: w * 0.96 - s, y: h - s - 12, s, rot: -6 }
+        ];
+      })()
+    : [
+        { x: w * 0.06, y: h * 0.08, s: 165, rot: -6 },
+        { x: w * 0.22, y: h * 0.06, s: 150, rot: 4 },
+        { x: w * 0.78 - 150, y: h * 0.06, s: 150, rot: -4 },
+        { x: w * 0.94 - 165, y: h * 0.08, s: 165, rot: 6 },
+        { x: w * 0.05, y: h * 0.44, s: 170, rot: 5 },
+        { x: w * 0.95 - 170, y: h * 0.44, s: 170, rot: -5 },
+        { x: w * 0.08, y: h * 0.92 - 165, s: 165, rot: -4 },
+        { x: w * 0.92 - 165, y: h * 0.92 - 165, s: 165, rot: 5 }
+      ];
 
-  const count = 8;
-  for (let i = 0; i < count; i++) {
-    const size = rand(150, 205);
-    let x = 0, y = 0, ok = false;
-
-    for (let t = 0; t < 60; t++) {
-      const zone = (i + t) % 4;
-      if (zone === 0) {
-        x = rand(w * 0.06, Math.max(w * 0.08, w * 0.32 - size));
-        y = rand(h * 0.10, Math.max(h * 0.12, h * 0.88 - size));
-      } else if (zone === 1) {
-        x = rand(Math.min(w * 0.92 - size, w * 0.68), Math.max(w * 0.69, w * 0.94 - size));
-        y = rand(h * 0.10, Math.max(h * 0.12, h * 0.88 - size));
-      } else if (zone === 2) {
-        x = rand(w * 0.14, Math.max(w * 0.16, w * 0.86 - size));
-        y = rand(46, Math.max(54, h * 0.26 - size));
-      } else {
-        x = rand(w * 0.14, Math.max(w * 0.16, w * 0.86 - size));
-        y = rand(Math.min(h * 0.92 - size, h * 0.74), Math.max(h * 0.75, h * 0.94 - size));
-      }
-
-      x = Math.max(8, Math.min(w - size - 8, x));
-      y = Math.max(44, Math.min(h - size - 8, y));
-
-      const overlapsCenter =
-        x + size > w * 0.30 && x < w * 0.70 &&
-        y + size > h * 0.26 && y < h * 0.74;
-      if (overlapsCenter) continue;
-
-      const overlapsSibling = placed.some(p =>
-        Math.hypot((p.x + p.s / 2) - (x + size / 2), (p.y + p.s / 2) - (y + size / 2)) < (p.s + size) * 0.52
-      );
-      if (!overlapsSibling) { ok = true; break; }
-    }
-
-    if (!ok) {
-      x = i % 2 === 0 ? w * 0.04 : w * 0.96 - size;
-      y = Math.max(48, Math.min(h - size - 12, (h / (count / 2 + 1)) * ((i >> 1) + 1) - size / 2));
-    }
-    placed.push({ x, y, s: size });
-
+  slots.forEach((slot, i) => {
+    const x = Math.max(6, Math.min(w - slot.s - 6, slot.x));
+    const y = Math.max(40, Math.min(h - slot.s - 8, slot.y));
     const img = new Image();
     img.alt = '';
     img.className = 'sticker-cat';
     img.src = gif(CFG.cats[(i + Number(P) * 3) % CFG.cats.length]);
-    img.style.width = size + 'px';
+    img.style.width = slot.s + 'px';
     img.style.left = x + 'px';
     img.style.top = y + 'px';
-    img.style.setProperty('--rot', rand(-8, 8).toFixed(1) + 'deg');
+    img.style.setProperty('--rot', slot.rot + 'deg');
     img.style.animationDelay = (i * 0.25) + 's';
     deco.appendChild(img);
-  }
+  });
 }
 
 if (deco) {
